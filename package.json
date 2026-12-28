@@ -1,0 +1,30 @@
+{
+  "name": "ilmfiqh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds what classical fiqh books of the four schools say, with the chapter and page. It gives no rulings.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test test/*.test.js",
+    "books": "python3 tools/build_books.py",
+    "build": "npm test && vite build",
+    "books": "python3 tools/build_books.py",
+    "smoke": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/amiri": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.4"
+  }
+}
