@@ -19,7 +19,7 @@ export function passages(book) {
   return list;
 }
 // "wa", "fa", "bi" and "li" are written on to the next word, and "li" swallows the alif of "al".
-const forms = (term) => ["", "و", "ف", "ب", "ك", "وب", "فب"].map((start) => ` ${start}${term} `).concat(term.startsWith("ال") ? [` لل${term.slice(2)} `, ` ولل${term.slice(2)} `] : [` ل${term} `]);
+export const forms = (term) => ["", "و", "ف", "ب", "ك", "وب", "فب"].map((start) => ` ${start}${term} `).concat(term.startsWith("ال") ? [` لل${term.slice(2)} `, ` ولل${term.slice(2)} `] : [` ل${term} `]);
 const cache = new Map();
 const has = (text, term) => { if (!cache.has(term)) cache.set(term, forms(term)); return cache.get(term).some((form) => text.includes(form)); };
 

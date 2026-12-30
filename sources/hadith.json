@@ -1,0 +1,98 @@
+{
+ "en": {
+  "version": "v1.25.0",
+  "group": "Jurisprudence and Juristic Principles",
+  "rows": 1150,
+  "sha256": "13b513842f6c6eb00bb07829bcbdee6fe37c48290d79e6c74ea63849716ea684"
+ },
+ "ur": {
+  "version": "v1.36.0",
+  "group": "فقہ و اصولِ فقہ",
+  "rows": 1092,
+  "sha256": "da3ba113aa4c049cddf3ef4b407688ec60f46161dc6b433dd0b5108fb9897171"
+ },
+ "ar": {
+  "version": "v1.9.0",
+  "group": "الفقه وأصوله",
+  "rows": 1820,
+  "sha256": "a98e518205cfe30c4b5f4707b4b828e4a76c40c884d97b76faffd8075f5558e0"
+ },
+ "bn": {
+  "version": "v1.59.0",
+  "group": "ফিকহ ও উসূলে ফিকহ",
+  "rows": 905,
+  "sha256": "f39f678be949502bb2500ed0addfe3aea2a3884769b800b542db1e0596782ce5"
+ },
+ "zh": {
+  "version": "v1.16.0",
+  "group": "教法及其基础",
+  "rows": 1117,
+  "sha256": "4497bfdf8d3f4beef3c382a89377deddd372ddeacdf245c95db0263ae57c45ca"
+ },
+ "fr": {
+  "version": "v1.17.0",
+  "group": "La jurisprudence et son fondement",
+  "rows": 904,
+  "sha256": "21b999d2e87a787e81b769f90b5ce36248b4164581c8bf46c2e33ecee319340b"
+ },
+ "de": {
+  "version": "v1.58.0",
+  "group": "Fiqh - die islamische Rechtssprechung - und Usul Al-Fiqh - allgemeine Grundregeln des islamischen Rechts",
+  "rows": 231,
+  "sha256": "ef77935cf369810dfe15e30dd4e1957438d06801e4af54f9e7d3b66e91776ea7"
+ },
+ "ha": {
+  "version": "v1.25.0",
+  "group": "FIƘHU DA USULU",
+  "rows": 780,
+  "sha256": "2811073e0bdbb7800f147db3cd044376f60080a3f8ec0e4bd7e8a27f3e7c812a"
+ },
+ "hi": {
+  "version": "v1.59.0",
+  "group": "फ़िक़्ह तथा उसूल-ए-फ़िक़्ह",
+  "rows": 1144,
+  "sha256": "108f424bf850431ea77a961fe4ac60291ea08a7e728ccddd080f8e49aee0d9aa"
+ },
+ "id": {
+  "version": "v1.22.0",
+  "group": "Fikih dan Uṣūl Fikih",
+  "rows": 1102,
+  "sha256": "67303ddd9356cb0da94c7906a98b3477b2c45152796e3f9d3c8de4b0584bd20e"
+ },
+ "ja": {
+  "version": "v1.8.0",
+  "group": "法学と法源学",
+  "rows": 85,
+  "sha256": "4dcb9066665992d1235ea20807972ba76a76ad0a08a61f5f74eda89f4e660807"
+ },
+ "ml": {
+  "version": "v1.34.0",
+  "group": "കർമ്മശാസ്ത്രവും, കർമ്മശാസ്ത്ര അടിസ്ഥാനങ്ങളും",
+  "rows": 392,
+  "sha256": "f47853d5e860e3c8a7da3eabb3540205247025a6bfcd640b6fb060a1ce3e3965"
+ },
+ "fa": {
+  "version": "v1.30.0",
+  "group": "فقه و اصول",
+  "rows": 1127,
+  "sha256": "79c89f94c7211fe4388d5d5fdbf6c23f16aa89c66e7f1585357e9bca91df90c7"
+ },
+ "es": {
+  "version": "v1.26.0",
+  "group": "La jurisprudencia islámica y sus fundamentos",
+  "rows": 921,
+  "sha256": "a378baf03955b6a6a1279b98bb1e2aab564f20f0d7d4fb413fe7b08db1763bfe"
+ },
+ "ta": {
+  "version": "v1.36.0",
+  "group": "பிக்ஹும் அதன் அடிப்படைகளும்",
+  "rows": 264,
+  "sha256": "a5587a1ef4be3dee9726c6ea7128891fc47810ac3c9e1518c30f5ff340e85f52"
+ },
+ "tr": {
+  "version": "v1.71.0",
+  "group": "Fıkıh ve Fıkıh Usûlü",
+  "rows": 1054,
+  "sha256": "960a08bfe6f5213c725dae99d34920493b4735cdb102c55449ab20dc92308b69"
+ }
+}

@@ -1,7 +1,7 @@
 // Topics and words people ask with, and the Arabic terms the books use for them. They only find passages. They say nothing about a ruling.
 //   id | English | Urdu | other words people type | Arabic terms, the first ones also looked for in chapter titles
 const rows = `
-# Purification | طہارت
+# Purification | طہارت | الطهارة
 water|Water|پانی|water paani pani|المياه,الماء
 wudu|Wudu|وضو|wudu wudhu wuzu ablution|الوضوء,توضأ
 breakers|What breaks wudu|وضو توڑنے والی چیزیں|break breaks broken invalidate invalidates nullify toot|نواقض الوضوء,أسباب الحدث,الناقضة للوضوء,ينقض الوضوء,ما يجب منه الوضوء
@@ -11,7 +11,7 @@ khuff|Wiping over leather socks|موزوں پر مسح|khuff khuffain sock socks
 toilet|Using the toilet|قضائے حاجت|toilet istinja|قضاء الحاجة,الاستنجاء,الاستجمار
 najasah|Impurities|نجاست|najasah najis impurity impure napaki|النجاسة,الأنجاس,نجس
 hayd|Menstruation and birth bleeding|حیض اور نفاس|hayd haid haiz menstruation period periods nifas|الحيض,النفاس,الحائض
-# Prayer | نماز
+# Prayer | نماز | الصلاة
 times|Prayer times|نماز کے اوقات|times waqt awqat|المواقيت,أوقات الصلاة,وقت الصلاة,وقت الظهر,أول وقت
 adhan|Adhan and iqamah|اذان اور اقامت|adhan azan athan iqamah|الأذان,الإقامة,المؤذن
 conditions|Conditions of prayer|نماز کی شرائط|conditions shuroot sharait|شروط الصلاة,شرائط الصلاة,ستر العورة,استقبال القبلة
@@ -28,19 +28,19 @@ eid|Eid prayer|عید کی نماز|eid eidain|العيدين,صلاة العي�
 eclipse|Eclipse prayer|سورج گرہن کی نماز|eclipse kusuf|الكسوف,الخسوف
 rain|Prayer for rain|نماز استسقاء|rain istisqa|الاستسقاء
 janazah|Funerals|جنازہ|janazah janaza funeral burial shroud|الجنائز,الجنازة,غسل الميت,الكفن
-# Zakat and fasting | زکوٰۃ اور روزہ
+# Zakat and fasting | زکوٰۃ اور روزہ | الزكاة والصوم
 zakat|Zakat|زکوٰۃ|zakat zakah zakaat|الزكاة,زكاة
 zakatmoney|Zakat on gold and silver|سونے چاندی کی زکوٰۃ|gold silver money cash|زكاة الذهب,زكاة الفضة,زكاة النقد,زكاة الأثمان,نصاب الذهب
 fitr|Zakat al-Fitr|صدقہ فطر|fitr fitra fitrana|صدقة الفطر,زكاة الفطر
 fasting|Fasting|روزہ|fast fasting fasts sawm siyam roza ramadan ramzan|الصوم,الصيام
 itikaf|Itikaf|اعتکاف|itikaf aitkaf|الاعتكاف,المعتكف
-# Hajj and sacrifice | حج اور قربانی
+# Hajj and sacrifice | حج اور قربانی | الحج والأضحية
 hajj|Hajj and umrah|حج اور عمرہ|hajj haj umrah ihram tawaf|الحج,العمرة,الإحرام
 udhiyah|Sacrifice|قربانی|udhiyah qurbani sacrifice|الأضحية,الأضاحي,الضحايا
 aqiqah|Aqiqah|عقیقہ|aqiqah aqeeqah|العقيقة
 slaughter|Slaughter and hunting|ذبح اور شکار|slaughter zabiha dhabiha hunting halal|الذبائح,الصيد,الذكاة
 food|Food and drink|کھانا پینا|food drinks|الأطعمة,الأشربة
-# Family | خاندان
+# Family | خاندان | أحكام الأسرة
 nikah|Marriage|نکاح|nikah marriage marry shadi|النكاح
 mahr|Mahr|مہر|mahr mehr dowry|الصداق,المهر
 talaq|Divorce|طلاق|talaq divorce|الطلاق
@@ -51,7 +51,7 @@ custody|Custody of children|حضانت|custody hadanah|الحضانة
 suckling|Suckling|رضاعت|suckling breastfeeding radaah|الرضاع
 inheritance|Inheritance|وراثت|inheritance inherit mirath wirasat faraid|الفرائض,الميراث,المواريث
 wills|Wills|وصیت|will wills wasiyyah bequest|الوصايا,الوصية
-# Money and trade | مال اور تجارت
+# Money and trade | مال اور تجارت | المال والمعاملات
 sale|Buying and selling|خرید و فروخت|buy buying sell selling sale trade|البيوع,البيع
 riba|Riba|سود|riba interest sood usury|الربا
 rahn|Pledges|رہن|rahn pledge collateral mortgage|الرهن
@@ -65,8 +65,8 @@ const fold = (text) => text.replace(/[\u064b-\u0652\u0640\u0670]/g, "").replace(
 export const groups = [];
 export const topics = [];
 for (const row of rows) {
-  if (row[0] === "#") { const [en, ur] = row.slice(2).split(" | "); groups.push({ en, ur, topics: [] }); continue; }
-  const [id, en, ur, keys, terms] = row.split("|"), topic = { id, en, ur, keys: keys.split(" "), terms: terms.split(","), folded: terms.split(",").map(fold) };
+  if (row[0] === "#") { const [en, ur, ar] = row.slice(2).split(" | "); groups.push({ en, ur, ar, topics: [] }); continue; }
+  const [id, en, ur, keys, terms] = row.split("|"), topic = { id, en, ur, ar: terms.split(",")[0], keys: keys.split(" "), terms: terms.split(","), folded: terms.split(",").map(fold) };
   topics.push(topic);
   groups.at(-1).topics.push(topic);
 }
