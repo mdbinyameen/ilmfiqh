@@ -1,38 +1,23 @@
-:root {
-  color-scheme: light dark;
-  --ink: light-dark(#20302c, #e4ebe7); --page: light-dark(#eef2f0, #131b19); --leaf: light-dark(#ffffff, #1d2825); --soft: light-dark(#53655f, #a3b4ad); --line: light-dark(#c9d3ce, #35443f); --own: var(--ink);
-  --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-  font: 17px/1.5 "Figtree Variable", sans-serif; color: var(--ink); background: var(--page);
-}
-/* Each school keeps one colour everywhere. */
-[data-school="hanafi"] { --own: light-dark(#1b6b4a, #6cc79f); } [data-school="maliki"] { --own: light-dark(#96480f, #eaa066); } [data-school="shafii"] { --own: light-dark(#28569b, #8db5ee); } [data-school="hanbali"] { --own: light-dark(#7c3172, #d79acd); }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; }
-#root { height: 100dvh; display: flex; flex-direction: column; }
-main { flex: 1; overflow: auto; width: 100%; max-width: 700px; margin: 0 auto; padding: calc(var(--top) + 18px) 20px 36px; }
-h1, h2, h3, p, ul, ol { margin: 0 0 12px; } h1 { font-size: 1.8rem; line-height: 1.25; } h2 { font-size: 1.2rem; margin-top: 30px; } h2[data-school] { color: var(--own); }
-button, input { font: inherit; color: inherit; }
-button { min-height: 48px; border: 0; background: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; }
-button:disabled { opacity: .4; cursor: default; } :focus-visible { outline: 3px solid var(--own); outline-offset: 2px; }
-svg { flex: none; } small, .quiet { color: var(--soft); font-size: .9rem; }
-[lang="ar"], [lang="ur"] { font-family: Amiri, serif; line-height: 1.8; font-size: 1.15em; }
-nav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px calc(6px + var(--bottom)); background: var(--leaf); border-top: 1px solid var(--line); }
-nav button { flex-direction: column; gap: 2px; font-size: .8rem; color: var(--soft); } nav [aria-current] { color: var(--ink); font-weight: 700; }
-.back { padding-left: 0; color: var(--soft); font-weight: 600; }
-
-.ask { display: flex; margin: 18px 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: var(--leaf); } .ask input { flex: 1; min-width: 0; min-height: 52px; padding: 10px 14px; border: 0; background: none; } .ask input:focus { outline: 0; } .ask:focus-within { outline: 3px solid color-mix(in srgb, var(--ink) 40%, transparent); outline-offset: 2px; } .ask button { width: 56px; }
-/* Four spines on a shelf. The chosen one is pulled up. */
-.schools { display: flex; align-items: end; gap: 3px; height: 66px; border-bottom: 5px solid var(--ink); } .schools button { flex: 1; min-width: 0; height: 48px; padding: 0 2px; border-radius: 4px 4px 0 0; background: var(--own); color: var(--page); font-size: .88rem; font-weight: 650; transition: height .15s; } .schools [aria-pressed="true"] { height: 62px; font-weight: 800; box-shadow: inset 0 5px 0 color-mix(in srgb, var(--page) 65%, transparent); }
-.care { margin: 16px 0; font-size: .95rem; font-weight: 600; }
-.group h2 { display: flex; justify-content: space-between; } .group ul { list-style: none; padding: 0; } .group li { border-top: 1px solid var(--line); } .group li button { width: 100%; justify-content: space-between; text-align: start; padding: 6px 2px; } .group [lang="ur"] { color: var(--soft); white-space: nowrap; }
-h1 [lang="ur"] { font-weight: 400; color: var(--soft); }
-.passage { margin: 12px 0 18px; padding: 14px 16px 6px; background: var(--leaf); border-inline-end: 7px solid var(--own); border-radius: 4px 0 0 4px; } .passage h3 { text-align: right; color: var(--own); font-size: 1.05rem; }
-.text { font-size: 1.35rem; line-height: 2; text-align: start; overflow-wrap: anywhere; } .passage footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: .9rem; color: var(--soft); } .passage footer button { font-weight: 700; color: var(--own); padding-inline: 0; }
-.notes { margin: 0 0 14px; font-size: .9rem; } .notes summary { min-height: 40px; cursor: pointer; font-weight: 650; color: var(--soft); } .notes ul { padding-left: 20px; } .notes li p { margin: 0 0 4px; }
+/* Each school keeps one colour, in its name only. */
+:root { --own: var(--ink); } [data-school="hanafi"] { --own: light-dark(#1b6b4a, #6cc79f); } [data-school="maliki"] { --own: light-dark(#96480f, #eaa066); } [data-school="shafii"] { --own: light-dark(#28569b, #8db5ee); } [data-school="hanbali"] { --own: light-dark(#7c3172, #d79acd); }
+h1, h2, h3, p, ul, ol { margin: 0 0 12px; } h2 { margin-top: 26px; } h2[data-school] { color: var(--own); } small, .quiet { color: var(--muted); font-size: .9rem; }
+[lang="ar"] { font-family: Amiri, serif; line-height: 1.8; font-size: 1.12em; } [lang="ur"] { font-family: "Noto Nastaliq Urdu", Amiri, serif; line-height: 2.2; } [lang="fa"] { font-family: Amiri, serif; font-size: 1.12em; line-height: 1.9; }
+/* The menus in Urdu and Arabic. Amiri keeps their lines as low as the English ones. */
+html[lang="ur"], html[lang="ar"] { font-family: "Figtree Variable", Amiri, serif; font-size: 16px; line-height: 1.6; } html:not([lang="en"]) :is(h1, h2, h3, .sky h1) { font-family: "Literata Variable", Amiri, serif; line-height: 1.5; }
+html[lang="ur"] :is(nav, .glassTabs, .group button, .care, .second) { font-size: 17px; }
+.speak { display: flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; } .speak select { width: auto; max-width: 128px; min-height: 40px; padding: 0 4px; border: 0; background: none; color: inherit; font: 600 15px/1.4 "Figtree Variable", Amiri, sans-serif; } .speak option { color: var(--ink); background: var(--field); }
+.ask { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; padding: 5px; padding-inline-start: 18px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: #17203f; } .ask input:not([type="checkbox"]) { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; background: none; } .ask input:focus { outline: 0; } .ask:focus-within { outline: 2px solid var(--green); outline-offset: 2px; } .ask ::placeholder { color: #5d6684; } .ask button { width: 48px; min-height: 48px; padding: 0; border-radius: 50%; background: #ffe6ad; } .sky .ask { margin-bottom: 0; } [dir="rtl"] .ask button svg { scale: -1 1; }
+.group ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .group li { margin: 0; } .group button { min-height: 44px; border: 1px solid var(--border); border-radius: 999px; background: var(--field); font-weight: 500; }
+.hadith { margin: 0 0 14px; } .hadith.card { padding-bottom: 10px; } .hadith h2 { margin-top: 18px; } .said { overflow-wrap: anywhere; font-size: 1.05rem; line-height: 1.65; } .said[lang="ur"] { line-height: 2.3; } .said[lang="fa"] { font-size: 1.2rem; } .proof { display: grid; gap: 2px; font-size: .9rem; color: var(--muted); } .proof [lang="ar"], .proof [lang="fa"] { font-size: 1.1em; } .hadith button { padding-inline: 0; color: var(--green); font-weight: 600; } .hadith ul { padding-inline-start: 20px; }
+.titleLine > .quiet { margin: 0; } .none { margin-top: 18px; } .none h2 { margin-top: 0; }
+.book { width: 100%; display: grid; justify-items: start; gap: 2px; margin-bottom: 12px; text-align: start; } .book [lang="ar"] { font-size: 1.5rem; justify-self: end; } .book span:not([lang]) { font-size: .92rem; color: var(--muted); } .book small { color: var(--own); font-weight: 700; }
+.care { margin: 14px 0; font-size: .95rem; font-weight: 600; }
+.passage { margin: 12px 0 18px; padding: 16px 18px 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--field); } .passage h3 { text-align: right; color: var(--own); font-size: 1.05rem; }
+.text { font-size: 1.35rem; line-height: 2; text-align: start; overflow-wrap: anywhere; } .passage footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: .9rem; color: var(--muted); } .passage footer button { font-weight: 700; color: var(--own); padding-inline: 0; }
+.notes { margin: 0 0 14px; font-size: .9rem; } .notes summary { min-height: 40px; cursor: pointer; font-weight: 650; color: var(--muted); } .notes ul { padding-left: 20px; } .notes li p { margin: 0 0 4px; }
 .chapters > div { display: grid; padding: 8px 0; border-top: 1px solid var(--line); } .chapters b { color: var(--own); } .chapters button { justify-content: end; text-align: right; padding: 0; }
-.none { margin-top: 26px; padding: 20px; background: var(--leaf); border-radius: 8px; } .none h2 { margin-top: 0; }
-.book { width: 100%; display: grid; justify-items: start; gap: 2px; margin-bottom: 14px; padding: 16px 18px; background: var(--leaf); border-inline-start: 14px solid var(--own); text-align: start; } .book [lang="ar"] { font-size: 1.5rem; justify-self: end; } .book span:not([lang]) { font-size: .92rem; color: var(--soft); } .book small { color: var(--own); font-weight: 700; }
 .contents { list-style: none; padding: 0; } .contents li { border-top: 1px solid var(--line); } .contents button { width: 100%; flex-direction: row-reverse; justify-content: space-between; text-align: right; padding: 6px 2px; }
-.reader h1 { text-align: right; color: var(--own); } .page { display: block; border-top: 1px dashed var(--line); padding-top: 4px; } .here { background: var(--leaf); margin-inline: -12px; padding-inline: 12px; border-radius: 6px; } .turn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; } .turn button { border: 2px solid var(--line); font-weight: 650; }
-.file { font-size: .8rem; color: var(--soft); overflow-wrap: anywhere; } li { margin-bottom: 6px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.reader h1 { text-align: right; color: var(--own); } .page { display: block; border-top: 1px dashed var(--line); padding-top: 4px; } .here { background: var(--field); margin-inline: -12px; padding-inline: 12px; border-radius: 6px; } .turn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; } .turn button { border: 1px solid var(--border); border-radius: 999px; font-weight: 600; }
+.file { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; } li { margin-bottom: 6px; }
+.fatwas { list-style: none; padding: 0; } .fatwas li { margin: 0; border-top: 1px solid var(--line); } .fatwas a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 2px; color: inherit; text-decoration: none; } .fatwas a > span { display: grid; min-width: 0; overflow-wrap: anywhere; } .fatwas a > span > span { text-align: start; } .fatwas svg { color: var(--green); }
+.glassTabs button { padding-inline: 9px; }
