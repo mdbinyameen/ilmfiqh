@@ -7,6 +7,9 @@ import "./style.css";
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Info, Languages, Search } from "lucide-react";
+import { watchTouch } from "./shelf/haptics.js";
+import TouchChoice from "./shelf/TouchChoice.jsx";
+import Wheel from "./shelf/Wheel.jsx";
 import books from "./data/books.json";
 import { groups, topics } from "./topics.js";
 import { chaptersOn, passages, search, understand } from "./search.js";
@@ -294,6 +297,7 @@ const About = () => (
     <p>Hadith, translations, gradings and explanations: HadeethEnc.com, its group “Jurisprudence and Juristic Principles”. The version of each language is shown under its hadith.</p>
     <p>The four books are from OpenITI, under the licence CC BY-NC-SA 4.0. It allows free, non-commercial use with credit. IlmFiqh took away OpenITI’s marks, split the books into chapters and added the notes. The book data in this app has the same licence.</p>
     <ul>{books.map((book) => <li key={book.school}><b>{book.title}</b>, {book.author}. <Arabic>{book.edition}</Arabic>{book.second && <>. Second copy: <Arabic>{book.second}</Arabic></>}. <span className="file">{book.source}</span></li>)}</ul>
+    <TouchChoice />
     <h2>Privacy</h2>
     <p>There are no accounts, ads or tracking. Your questions stay on this phone, and the app works without the internet. When you open a fatwa, IslamQA.org sees which page you open.</p>
   </div>
@@ -309,7 +313,7 @@ function App() {
   }, []);
   // Before the bars below measure themselves. A layout effect here would run after theirs.
   if (document.documentElement.lang !== menu || !document.documentElement.dir) Object.assign(document.documentElement, { lang: menu, dir: menu === "en" ? "ltr" : "rtl" });
-  const tools = <label className="speak"><Languages size={19} aria-hidden="true" /><select aria-label={t.language} value={lang} onChange={(event) => speak(event.target.value)}>{languages.map((one) => <option key={one.lang} value={one.lang}>{one.name}</option>)}</select></label>;
+  const tools = <label className="speak"><Languages size={19} aria-hidden="true" /><Wheel floating aria-label={t.language} value={lang} onChange={(event) => speak(event.target.value)}>{languages.map((one) => <option key={one.lang} value={one.lang}>{one.name}</option>)}</Wheel></label>;
   const reading = tab === "read", book = books.find((one) => one.school === (reading ? second : first)), topic = topics.find(({ id }) => id === (reading ? second : first));
   const view = reading && first === "book" && book ? <BookOnPaper book={book} chapter={third} />
     : reading && first === "topic" && topic ? <TopicOnPaper topic={topic} />
@@ -322,4 +326,5 @@ function App() {
   const here = tab === "books" || tab === "book" || (reading && first === "book") ? 1 : tab === "about" ? 2 : 0;
   return <Words.Provider value={words}><Frame key={menu} name="IlmFiqh" label="Main" home={!view} tools={tools} tabs={tabs} chosen={here} go={(id) => visit(id)}>{view || <Home tools={tools} />}</Frame></Words.Provider>;
 }
+watchTouch();
 createRoot(document.getElementById("root")).render(<App />);
