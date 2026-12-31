@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { findHadith, join } from "../src/hadith.js";
-import { findFatwas, readFatwas } from "../src/fatwas.js";
+import { readCouncils, readFatwas } from "../src/fatwas.js";
+import { makeFinder } from "../src/find.js";
+import { openModel } from "../src/meaning.js";
 import { languages } from "../src/languages.js";
 import { understand } from "../src/search.js";
 import { topics } from "../src/topics.js";
@@ -42,10 +44,19 @@ test("the menus have the same words in each language", () => {
   assert.equal(wordsOf("fr"), wordsOf("en"));
   assert.ok(topics.every(({ en, ur, ar }) => en && ur && ar));
 });
-test("fatwas are links with titles, found by every part of a question", () => {
-  const all = readFatwas(JSON.parse(text("../public/fatwas.bin"))), find = (question) => findFatwas(all, understand(question), question);
-  assert.ok(all.length === 96952 && all.every(({ url }) => /^https:\/\/islamqa\.org\/(hanafi|maliki|shafii|hanbali)\/[\w-]+\/\d+\/[a-z0-9-]+\/$/.test(url)));
-  assert.ok(find("bitcoin").length && find("bitcoin").every(({ slug }) => slug.includes("bitcoin")));
-  assert.ok(find("does sleep break wudu").length && find("does sleep break wudu").every(({ slug }) => /sleep/.test(slug)));
-  assert.equal(find("???").length, 0);
+const links = readFatwas(JSON.parse(text("../public/fatwas.bin"))), councils = readCouncils(JSON.parse(text("../public/councils.bin")));
+const bytes = (name) => { const file = readFileSync(here("../public/" + name)); return file.buffer.slice(file.byteOffset, file.byteOffset + file.length); };
+const near = ["fatwas", "councils", "hadith"].map((name) => bytes(`meaning/${name}.i4`));
+test("fatwas are links to their publishers, and each has its meaning", () => {
+  assert.ok(links.length === 96952 && links.every(({ url }) => /^https:\/\/islamqa\.org\/(hanafi|maliki|shafii|hanbali)\/[\w-]+\/\d+\/[a-z0-9-]+\/$/.test(url)));
+  assert.equal(councils.length, 10939);
+  for (const { url, title, publisher } of councils) assert.ok(/^https:\/\/([\w-]+\.)*(dar-alifta\.org|iifa-aifi\.org|muis\.gov\.sg)\//.test(url) && title && publisher, url);
+  assert.deepEqual(near.map((file) => file.byteLength / 48), [links.length, councils.length, arabic.rows.length]);
+});
+test("questions find titles that answer them, and nonsense finds none", async () => {
+  const finder = makeFinder(await openModel(async (name) => bytes(name)), links, councils, near), ask = (question, lang = "en") => finder.ask(question, understand(question), lang);
+  for (const [question, wanted, lang] of [["does bleeding break wudu", /ble+d|blood/i], ["is crypto halal", /bitcoin|crypto/i], ["is music haram", /music|song/i], ["can i use an asthma inhaler while fasting", /asthma/i], ["kya khoon nikalne se wuzu toot jata hai", /blood|bleed/i], ["roze mein injection lagwana", /injection/i], ["وضو کن چیزوں سے ٹوٹتا ہے", /wud|ablution/i, "ur"]])
+    assert.match(ask(question, lang).schools[0]?.title ?? "", wanted, question);
+  assert.match(ask("هل ينقض الدم الوضوء", "ar").councils[0].title, /الدم/);
+  for (const question of ["asdf qwerty", "best pizza in glasgow", "???"]) { const { councils: a, schools: b } = ask(question); assert.equal(a.length + b.length, 0, question); }
 });
