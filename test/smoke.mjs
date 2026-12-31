@@ -42,6 +42,8 @@ try {
   await page.keyboard.press("PageDown"); await page.waitForTimeout(500); await page.keyboard.press("Escape"); await page.locator(".reader").waitFor(); await page.goto(`${url}#book/hanafi`); await button("Book view").click(); await page.locator(".paperFlow p").first().waitFor(); assert.ok(JSON.parse(await page.evaluate(() => localStorage["fiqh.place.hanafi"])).c >= 5); await page.goBack(); await page.locator(".contents").waitFor();
   await page.goto(`${url}#topic/wudu`); await speak("ur"); await button("احادیث", true).click(); await button("Book view").click(); await page.locator('.paperFlow p[lang="ur"]').first().waitFor(); await page.waitForTimeout(400); await shot("book-ur"); await page.goBack(); await speak("en");
   await page.goto(`${url}#about`); await page.getByText("What has not been checked").waitFor(); await fits("about");
+  await page.getByRole("link", { name: "Read the full privacy policy" }).click(); await page.getByRole("heading", { name: /Privacy Policy/ }).waitFor(); await fits("privacy");
+  await page.getByRole("link", { name: /^Return to/ }).click(); await page.getByText("What has not been checked").waitFor();
   for (const bad of ["#book/none", "#topic/none", "#book/hanafi/9999", "#read/book/none", "#hadith/x", "#ask/%E0%A4%A"]) { await page.goto(url + bad); await page.locator("h1, .ask, .back").first().waitFor(); }
   assert.deepEqual(errors, []); assert.deepEqual(outside, []); console.log("PASS");
 } catch (error) { await shot("failure"); console.error(errors); throw error; } finally { await browser.close(); await server.close(); }

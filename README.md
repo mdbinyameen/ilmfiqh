@@ -21,6 +21,12 @@ The search model in `public/model/` is potion-multilingual-128M by Minish Lab, u
 
 The books in `sources/` and `src/data/books.json` are from OpenITI, under CC BY-NC-SA 4.0: credit, non-commercial use, same licence. Do not add ads or payments while they are used.
 
+## Privacy
+
+There are no accounts, ads, tracking or usage counts. Questions are searched on the phone and not saved. A fatwa opens on its publisher's website, which sees the page and the IP address. The full policy is in [privacy.html](public/privacy.html), and the About page has a short version. Change both if this changes.
+
+Before a public release, put the policy on a public web address and add it to Play Console. No lawyer has checked it.
+
 ## Not checked yet
 
 - No scholar has reviewed the app, the books chosen or the topics.

@@ -335,6 +335,7 @@ const About = () => (
     <TouchChoice />
     <h2>Privacy</h2>
     <p>There are no accounts, ads or tracking. Your questions stay on this phone, and the app works without the internet. When you open a fatwa, its publisher sees which page you open.</p>
+    <p><a href="./privacy.html">Read the full privacy policy</a></p>
   </div>
 );
 
