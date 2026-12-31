@@ -31,8 +31,11 @@ export function understand(question) {
   // "How to pray" is the widest topic. It gives way to anything more exact.
   const exact = found.filter(({ id }) => id !== "how");
   // "What breaks wudu" is about both words, so the narrower topic stands for the two.
-  const about = exact.length ? exact.filter(({ id }) => !(id === "wudu" && exact.some((topic) => topic.id === "breakers"))) : found;
-  const more = words.filter(({ keys }) => keys.some(said)).filter(({ folded }) => !about.some((topic) => topic.folded.some((term) => folded.includes(term))));
+  const wudu = exact.some(({ id }) => id === "wudu"), breaks = exact.some(({ id }) => id === "breakers");
+  // "What breaks the fast" and "what invalidates the prayer" are not about wudu.
+  const other = breaks && !wudu && found.some(({ id }) => id !== "breakers");
+  const about = other ? found.filter(({ id }) => id !== "breakers" && (id !== "how" || exact.length === 1)) : exact.length ? exact.filter(({ id }) => !(id === "wudu" && breaks)) : found;
+  const more = words.filter(({ keys }) => keys.some(said) && !(keys[0] === "invalidates" && about.some(({ id }) => id === "breakers"))).filter(({ folded }) => !about.some((topic) => topic.folded.some((term) => folded.includes(term))));
   // Urdu shares the Arabic letters. Only words the books use can match, so an Urdu sentence simply finds less.
   const arabic = about.length || more.length ? [] : (fold(question).match(/[\u0621-\u064a]{3,}/g) || []).slice(0, 6);
   return { topics: about, words: more, arabic };

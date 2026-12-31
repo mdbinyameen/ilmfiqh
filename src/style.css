@@ -21,3 +21,4 @@ html[lang="ur"] :is(nav, .glassTabs, .group button, .care, .second) { font-size:
 .file { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; } li { margin-bottom: 6px; }
 .fatwas { list-style: none; padding: 0; } .fatwas li { margin: 0; border-top: 1px solid var(--line); } .fatwas a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 2px; color: inherit; text-decoration: none; } .fatwas a > span { display: grid; min-width: 0; overflow-wrap: anywhere; } .fatwas a > span > span { text-align: start; } .fatwas svg { color: var(--green); }
 .glassTabs button { padding-inline: 9px; }
+section > .second { margin-top: 10px; }

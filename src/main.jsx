@@ -14,7 +14,7 @@ import books from "./data/books.json";
 import { groups, topics } from "./topics.js";
 import { chaptersOn, passages, search, understand } from "./search.js";
 import { findHadith, openHadith } from "./hadith.js";
-import { findFatwas, openFatwas } from "./fatwas.js";
+import { openFinder } from "./find.js";
 import { languages } from "./languages.js";
 import { menuOf, useWords, Words, wordsOf } from "./words.js";
 import { Frame, Sky, Tabs } from "./shelf/Frame.jsx";
@@ -31,6 +31,12 @@ const Back = ({ to = [""], children }) => <button className="back" onClick={() =
 
 const saved = (key, allowed, usual) => { try { return allowed.includes(localStorage["fiqh." + key]) ? localStorage["fiqh." + key] : usual; } catch { return usual; } };
 /** A choice that stays on this phone. */
+// The open tab of a question. A new language draws the page again and must not move the reader to another tab.
+let opened = {};
+function useView() {
+  const [view, set] = useState(opened.at === location.hash ? opened.view : "best");
+  return [view, (next) => { opened = { at: location.hash, view: next }; set(next); }];
+}
 function useChoice(key, allowed, usual) {
   const [value, set] = useState(() => saved(key, allowed, usual));
   return [value, (next) => { set(next); try { localStorage["fiqh." + key] = next; } catch { /* the choice lasts until the app closes */ } }];
@@ -99,9 +105,9 @@ function Hadith({ item, lang, whole }) {
     </article>
   );
 }
-function HadithList({ meaning, question, book }) {
+function HadithList({ meaning, question, book, near }) {
   const { t, lang } = useWords(), pack = useHadith(lang), [shown, show] = useState(8);
-  const found = useMemo(() => (pack ? findHadith(pack, meaning, question) : []), [pack, meaning, question]);
+  const found = useMemo(() => (pack ? findHadith(pack, meaning, question, near) : []), [pack, meaning, question, near]);
   useEffect(() => show(8), [meaning, lang]);
   if (!pack) return <p role="status">{pack === null ? t.failed : t.opening}</p>;
   if (!found.length) return <section className="none card" role="status"><h2>{t.noHadith}</h2><p>{t.noHadithHelp}</p></section>;
@@ -122,20 +128,47 @@ function OneHadith({ id }) {
   return <><button className="back" onClick={() => history.back()}><ArrowLeft size={18} /> {t.hadith}</button>{item ? <><Hadith item={item} lang={lang} whole /><p className="care">{t.careHadith}</p><Credit pack={pack} /></> : <p>{t.elsewhere}</p>}</>;
 }
 
+/** What the search finds for a question: undefined while it opens, null if it cannot. */
+function useFound(question, meaning) {
+  const { lang } = useWords(), [finder, set] = useState();
+  useEffect(() => { let active = true; openFinder().then((ready) => active && set(ready), () => active && set(null)); return () => { active = false; }; }, []);
+  return useMemo(() => finder && finder.ask(question, meaning, lang), [finder, question, meaning, lang]);
+}
 /** Titles only. The answer opens on the publisher's own page. */
-function Fatwas({ meaning, question, school }) {
-  const { t, menu } = useWords(), [all, set] = useState(), [shown, show] = useState(20);
-  useEffect(() => { let active = true; openFatwas().then((list) => active && set(list), () => active && set(null)); return () => { active = false; }; }, []);
-  const found = useMemo(() => (all ? findFatwas(all, meaning, question).filter((one) => school === "all" || one.school === school) : []), [all, meaning, question, school]);
-  useEffect(() => show(20), [meaning, school]);
-  if (!all) return <p role="status">{all === null ? t.failed : t.opening}</p>;
-  if (!found.length) return <section className="none card" role="status"><h2>{t.noFatwas}</h2><p>{t.noFatwasHelp}</p></section>;
+function Titles({ list }) {
+  const { t } = useWords();
+  return <ul className="fatwas">{list.map((one) => <li key={one.url}><a href={one.url} target="_blank" rel="noopener noreferrer"><span><span lang={one.lang} dir={rtl(one.lang) ? "rtl" : "ltr"}>{one.title}</span><small>{t.schools[one.school] && t.schools[one.school] + ", "}<bdi>{one.publisher}</bdi></small></span><ExternalLink size={17} aria-hidden="true" /></a></li>)}</ul>;
+}
+const kinds = ["all", "council", ...books.map((book) => book.school)];
+function Fatwas({ found, question }) {
+  const { t } = useWords(), [kind, choose] = useChoice("fatwas", kinds, "all"), [shown, show] = useState(20);
+  const list = useMemo(() => found ? (kind === "council" ? found.councils : kind === "all" ? [...found.councils, ...found.schools].sort((a, b) => b.score - a.score) : found.schools.filter(({ school }) => school === kind)) : [], [found, kind]);
+  useEffect(() => show(20), [question, kind]);
+  if (!found) return <p role="status">{found === null ? t.failed : t.opening}</p>;
   return (
     <>
-      <p className="care">{t.careFatwas}</p>
-      <p className="quiet">{t.foundFatwas(found.length)}</p>
-      <ul className="fatwas">{found.slice(0, shown).map((one) => <li key={one.url}><a href={one.url} target="_blank" rel="noopener noreferrer"><span><span lang="en" dir="ltr">{one.slug.charAt(0).toUpperCase() + one.slug.slice(1).replaceAll("-", " ")}</span><small>{t.schools[one.school]}, <bdi>{one.publisher.replaceAll("-", " ")}</bdi></small></span><ExternalLink size={17} aria-hidden="true" /></a></li>)}</ul>
-      {found.length > shown && <button className="second" onClick={() => show(shown + 40)}>{t.more}</button>}
+      <Wheel aria-label={t.from} value={kind} onChange={(event) => choose(event.target.value)}>{kinds.map((id) => <option key={id} value={id}>{id === "all" ? t.all : id === "council" ? t.councils : t.schools[id]}</option>)}</Wheel>
+      {list.length ? <>
+        <p className="care">{t.careFatwas}</p>
+        <p className="quiet">{t.foundFatwas(list.length)}</p>
+        <Titles list={list.slice(0, shown)} />
+        {list.length > shown && <button className="second" onClick={() => show(shown + 40)}>{t.more}</button>}
+      </> : <section className="none card" role="status"><h2>{t.noFatwas}</h2><p>{t.noFatwasHelp}</p></section>}
+    </>
+  );
+}
+/** The closest of each kind, each under its own heading. */
+function Best({ found, meaning, question, look }) {
+  const { t, lang, menu } = useWords(), pack = useHadith(lang), about = meaning.topics.map((topic) => topic[menu]).join(", ");
+  const hadith = useMemo(() => (pack && found?.hadith && meaning.topics.length ? findHadith(pack, meaning, question, found.hadith) : []), [pack, found, meaning, question]);
+  if (!found) return <p role="status">{found === null ? t.failed : t.opening}</p>;
+  const titles = found.councils.length + found.schools.length > 0;
+  if (!titles && !hadith.length) return <section className="none card" role="status"><h2>{t.noBest}</h2><p>{t.noBestHelp}</p></section>;
+  return (
+    <>
+      {titles && <p className="care">{t.careFatwas}</p>}
+      {[["councils", 3], ["schools", 6]].map(([key, count]) => found[key].length > 0 && <section key={key}><h2>{key === "councils" ? t.councils : t.muftis}</h2><Titles list={found[key].slice(0, count)} />{found[key].length > count && <button className="second" onClick={() => look("fatwas")}>{t.seeAll}</button>}</section>)}
+      {hadith.length > 0 && <section><h2>{t.hadithOn}: {about}</h2><p className="care">{t.careHadith}</p>{hadith.slice(0, 2).map((item) => <Hadith key={item.id} item={item} lang={lang} />)}{hadith.length > 2 && <button className="second" onClick={() => look("hadith")}>{t.seeAll}</button>}<Credit pack={pack} /></section>}
     </>
   );
 }
@@ -152,20 +185,20 @@ function Results({ meaning, school }) {
     </section>
   ));
 }
-/** The two kinds of source, never mixed: hadith in the reader's language, and what the books of the schools say. */
+/** Each kind of source under its own name, never mixed: fatwas, hadith, and what the books of the schools say. */
 function Both({ meaning, question, topic }) {
-  const { t, menu } = useWords(), [view, look] = useChoice("view", ["hadith", "books", "fatwas"], "hadith"), [school, choose] = useChoice("school", books.map((book) => book.school), "all");
+  const { t, menu } = useWords(), [view, look] = useView(), found = useFound(question || topic.en, meaning), [school, choose] = useChoice("school", books.map((book) => book.school), "all");
   const chapters = topic ? books.filter((book) => school === "all" || book.school === school).map((book) => [book, chaptersOn(book, topic)]).filter(([, list]) => list.length) : [];
   return (
     <>
-      <Tabs label={t.search} options={[["hadith", t.hadith], ["books", t.four], ["fatwas", t.fatwas]]} value={view} onChange={look} />
-      {view === "hadith" ? <HadithList meaning={meaning} question={question} book={topic && (() => visit("read", "topic", topic.id))} /> : <>
+      <Tabs label={t.search} options={[["best", t.best], ["fatwas", t.fatwas], ["hadith", t.hadith], ["books", t.four]]} value={view} onChange={(next) => { look(next); document.querySelector("main").scrollTop = 0; }} />
+      {view === "best" ? <Best found={found} meaning={meaning} question={question} look={look} />
+        : view === "fatwas" ? <Fatwas found={found} question={question || topic.en} />
+        : view === "hadith" ? <HadithList meaning={meaning} question={question} near={found?.hadith} book={topic && (() => visit("read", "topic", topic.id))} /> : <>
         <Tabs label={t.school} options={[["all", t.all], ...Object.entries(t.schools)]} value={school} onChange={choose} />
-        {view === "fatwas" ? <Fatwas meaning={meaning} question={question} school={school} /> : <>
         <p className="care">{t.care}</p>{menu !== "ar" && <p className="quiet">{t.only}</p>}
         {!!chapters.length && <section className="chapters"><h2>{t.chapters}</h2>{chapters.map(([book, list]) => <div key={book.school} data-school={book.school}><b>{t.schools[book.school]}</b>{list.map((c) => <button key={c} onClick={() => visit("book", book.school, c)}><Arabic>{book.chapters[c][0]}</Arabic></button>)}</div>)}</section>}
         <Results meaning={meaning} school={school} />
-        </>}
       </>}
     </>
   );
@@ -182,7 +215,7 @@ function Home({ tools }) {
 }
 function Topic({ topic }) {
   const { t, menu } = useWords(), meaning = useMemo(() => ({ topics: [topic], words: [], arabic: [] }), [topic]);
-  return <><Back>{t.back}</Back><h1>{topic[menu]}</h1><Both meaning={meaning} topic={topic} /></>;
+  return <><Back>{t.back}</Back><h1>{topic[menu]}</h1><Both key={location.hash} meaning={meaning} topic={topic} /></>;
 }
 function Question({ text }) {
   const { t, menu } = useWords(), meaning = useMemo(() => understand(text), [text]);
@@ -191,7 +224,7 @@ function Question({ text }) {
       <Back>{t.back}</Back>
       <Ask key={text} start={text} />
       {!!meaning.topics.length && <p className="quiet">{t.looking}: {meaning.topics.map((topic) => topic[menu]).join(", ")}{meaning.words.length > 0 && " + " + meaning.words.map(({ keys }) => keys[0]).join(", ")}</p>}
-      <Both meaning={meaning} question={text} />
+      <Both key={location.hash} meaning={meaning} question={text} />
     </>
   );
 }
@@ -270,12 +303,13 @@ function TopicOnPaper({ topic }) {
 const About = () => (
   <div lang="en" dir="ltr">
     <h1>About IlmFiqh</h1>
-    <p>Part of the IlmShelf family. This is an early version, 0.2.0.</p>
+    <p>Part of the IlmShelf family. This is an early version, 0.3.0.</p>
     <h2>What it does</h2>
     <p>IlmFiqh finds hadith on fiqh with their published translation and explanation, in 16 languages. Beside them it finds passages in four short Arabic books, one from each school. No AI writes, sums up or translates a hadith or a book here.</p>
     <p>A topic lists the hadith whose text, or whose published lessons, use its Arabic terms. It is not a complete list, and not every hadith on it decides the question.</p>
     <p>One book is not a whole school. Later scholars of a school may hold another view, and each book is short. Only a scholar can say what applies to you.</p>
-    <p>The Fatwas tab lists 96,952 titles from IslamQA.org, taken in December 2026. IlmFiqh has no answers: a tap opens the publisher’s page and needs the internet. Most are Hanafi, and very few are Maliki or Hanbali. Titles come from the web addresses, so some are cut short.</p>
+    <p>The app holds the titles of 107,891 fatwas and no answers. A tap opens the publisher’s own page and needs the internet. 96,952 are from IslamQA.org, mostly Hanafi, with very few Maliki or Hanbali. 10,939 are from official councils: Dar al-Ifta of Egypt, in English, Arabic and Urdu, the International Islamic Fiqh Academy and MUIS of Singapore. The lists are from December 2026. Many titles come from web addresses, so some are cut short.</p>
+    <p>Search compares your question with each title and hadith by meaning and by its main words, on this phone. The closest title may still be about another case, so read the whole answer.</p>
     <h2>What has been checked</h2>
     <ul>
       <li>The hadith are packed word for word as HadeethEnc published them. Where a translation was found to belong to another hadith or to stop early, it is left out and the app says so.</li>
@@ -297,9 +331,11 @@ const About = () => (
     <p>Hadith, translations, gradings and explanations: HadeethEnc.com, its group “Jurisprudence and Juristic Principles”. The version of each language is shown under its hadith.</p>
     <p>The four books are from OpenITI, under the licence CC BY-NC-SA 4.0. It allows free, non-commercial use with credit. IlmFiqh took away OpenITI’s marks, split the books into chapters and added the notes. The book data in this app has the same licence.</p>
     <ul>{books.map((book) => <li key={book.school}><b>{book.title}</b>, {book.author}. <Arabic>{book.edition}</Arabic>{book.second && <>. Second copy: <Arabic>{book.second}</Arabic></>}. <span className="file">{book.source}</span></li>)}</ul>
+    <p>The search model is potion-multilingual-128M by Minish Lab, under the MIT licence, made smaller for phones.</p>
     <TouchChoice />
     <h2>Privacy</h2>
-    <p>There are no accounts, ads or tracking. Your questions stay on this phone, and the app works without the internet. When you open a fatwa, IslamQA.org sees which page you open.</p>
+    <p>There are no accounts, ads or tracking. Your questions stay on this phone, and the app works without the internet. When you open a fatwa, its publisher sees which page you open.</p>
+    <p><a href="./privacy.html">Read the full privacy policy</a></p>
   </div>
 );
 
