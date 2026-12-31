@@ -4,7 +4,7 @@ const rows = `
 # Purification | طہارت | الطهارة
 water|Water|پانی|water paani pani|المياه,الماء
 wudu|Wudu|وضو|wudu wudhu wuzu ablution|الوضوء,توضأ
-breakers|What breaks wudu|وضو توڑنے والی چیزیں|break breaks broken invalidate invalidates nullify toot|نواقض الوضوء,أسباب الحدث,الناقضة للوضوء,ينقض الوضوء,ما يجب منه الوضوء
+breakers|What breaks wudu|وضو توڑنے والی چیزیں|break breaks broken invalidate invalidates nullify toot ٹوٹتا ٹوٹ ٹوٹنا ٹوٹتی|نواقض الوضوء,أسباب الحدث,الناقضة للوضوء,ينقض الوضوء,ما يجب منه الوضوء
 ghusl|Ghusl|غسل|ghusl gusl bath janabah junub|الغسل,الجنابة,جنب
 tayammum|Tayammum|تیمم|tayammum tayamum|التيمم,يتيمم
 khuff|Wiping over leather socks|موزوں پر مسح|khuff khuffain sock socks masah|المسح على الخفين,مسح الخف,الخفين
@@ -38,7 +38,7 @@ itikaf|Itikaf|اعتکاف|itikaf aitkaf|الاعتكاف,المعتكف
 hajj|Hajj and umrah|حج اور عمرہ|hajj haj umrah ihram tawaf|الحج,العمرة,الإحرام
 udhiyah|Sacrifice|قربانی|udhiyah qurbani sacrifice|الأضحية,الأضاحي,الضحايا
 aqiqah|Aqiqah|عقیقہ|aqiqah aqeeqah|العقيقة
-slaughter|Slaughter and hunting|ذبح اور شکار|slaughter zabiha dhabiha hunting halal|الذبائح,الصيد,الذكاة
+slaughter|Slaughter and hunting|ذبح اور شکار|slaughter zabiha dhabiha hunting|الذبائح,الصيد,الذكاة
 food|Food and drink|کھانا پینا|food drinks|الأطعمة,الأشربة
 # Family | خاندان | أحكام الأسرة
 nikah|Marriage|نکاح|nikah marriage marry shadi|النكاح
@@ -49,7 +49,7 @@ iddah|Iddah|عدت|iddah iddat|العدة,العدد,المعتدة
 nafaqah|Maintenance|نفقہ|nafaqah nafaqa maintenance|النفقات,النفقة
 custody|Custody of children|حضانت|custody hadanah|الحضانة
 suckling|Suckling|رضاعت|suckling breastfeeding radaah|الرضاع
-inheritance|Inheritance|وراثت|inheritance inherit mirath wirasat faraid|الفرائض,الميراث,المواريث
+inheritance|Inheritance|وراثت|inheritance inherit inherits mirath wirasat faraid|الفرائض,الميراث,المواريث
 wills|Wills|وصیت|will wills wasiyyah bequest|الوصايا,الوصية
 # Money and trade | مال اور تجارت | المال والمعاملات
 sale|Buying and selling|خرید و فروخت|buy buying sell selling sale trade|البيوع,البيع
@@ -77,6 +77,7 @@ export const words = Object.entries({
   "camel camels اونٹ": "الإبل,الإبل", "sheep goat goats بکری": "الغنم,غنم,شاة", "cow cattle گائے": "البقر,بقر,بقرة", "crops grain farm فصل": "الزروع,الزرع,الحبوب", "nisab نصاب": "نصاب,النصاب",
   "qibla قبلہ": "القبلة", "quran قرآن": "القرآن,المصحف", "mosque masjid مسجد": "المسجد,مسجد", "travel travelling traveller journey safar سفر مسافر": "السفر,سفر,المسافر,مسافر", "sick ill illness بیمار مریض": "المريض,مريض,مرض", "socks sock موزے": "الخف,خف,الخفين",
   "sand dust soil مٹی": "التراب,تراب,الصعيد", "hair بال": "الشعر,شعر", "nails ناخن": "الظفر,ظفر,أظفار", "fish مچھلی": "السمك,الحوت,سمك", "wine alcohol khamr شراب": "الخمر,خمر", "poor fakir faqir غریب فقیر": "الفقراء,الفقير,المساكين",
+  "invalidates invalidate breaks break broken nullifies toot ٹوٹتا ٹوٹ ٹوٹنا ٹوٹتی": "يفسد,يبطل,تبطل,مفسدات,مبطلات,أفطر,أفسد,بطلت,فسدت",
   "kiss kissing بوسہ": "قبل,القبلة", "touch touching چھونا": "لمس,مس", "eat eating drink drinking کھانا پینا": "أكل,شرب,الأكل", "cupping hijama حجامہ": "الحجامة,احتجم", "witness witnesses گواہ": "شهود,شاهدين,الشهود", "guardian wali ولی": "الولي,ولي",
 }).map(([keys, terms]) => ({ keys: keys.split(" "), folded: terms.split(",").map(fold) }));
 export { fold };

@@ -1,6 +1,6 @@
 {
   "name": "ilmfiqh",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Finds what classical fiqh books of the four schools say, with the chapter and page. It gives no rulings.",
   "license": "UNLICENSED",
@@ -19,6 +19,7 @@
     "@fontsource-variable/literata": "^5.3.1",
     "@fontsource/amiri": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
+    "@huggingface/tokenizers": "0.2.0",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
